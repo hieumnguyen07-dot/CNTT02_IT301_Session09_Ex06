@@ -20,6 +20,7 @@ class PackingQueue:
             self.tail = node
         else:
             self.tail.next = node
+            self.tail = node
         self._size += 1
 
     def dequeue(self):
@@ -27,13 +28,15 @@ class PackingQueue:
             raise IndexError("hàng đợi rỗng")
         value = self.head.value
         self.head = self.head.next
+        if self.head is None:
+            self.tail = None
         self._size -= 1
         return value
 
     def peek(self):
         if self.head is None:
             raise IndexError("hàng đợi rỗng")
-        return self.tail.value
+        return self.head.value
 
     def size(self):
         return self._size
